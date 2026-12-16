@@ -4,11 +4,11 @@ import Image from 'next/image';
 import MuralScroll from './MuralScroll';
 
 const murals = [
-  { src: '/mural-krishna-flute.png', alt: 'Original Kerala mural of Krishna playing the flute beneath a flowering tree', title: 'Krishna · the forest flute' },
-  { src: '/mural-saraswati.png', alt: 'Original Kerala mural of Goddess Saraswati with her veena', title: 'Saraswati · music and learning' },
-  { src: '/mural-shiva-nataraja.png', alt: 'Original Kerala mural of Shiva dancing as Nataraja', title: 'Shiva · the cosmic dance' },
-  { src: '/mural-lakshmi.png', alt: 'Original Kerala mural of Goddess Lakshmi seated on a lotus', title: 'Lakshmi · the lotus blessing' },
-  { src: '/mural-kerala-musicians.png', alt: 'Original Kerala mural of traditional dancers and musicians', title: 'Kerala · music and movement' },
+  { src: '/mural-krishna-flute.jpg', alt: 'Original Kerala mural of Krishna playing the flute beneath a flowering tree', title: 'Krishna · the forest flute' },
+  { src: '/mural-saraswati.jpg', alt: 'Original Kerala mural of Goddess Saraswati with her veena', title: 'Saraswati · music and learning' },
+  { src: '/mural-shiva-nataraja.jpg', alt: 'Original Kerala mural of Shiva dancing as Nataraja', title: 'Shiva · the cosmic dance' },
+  { src: '/mural-lakshmi.jpg', alt: 'Original Kerala mural of Goddess Lakshmi seated on a lotus', title: 'Lakshmi · the lotus blessing' },
+  { src: '/mural-kerala-musicians.jpg', alt: 'Original Kerala mural of traditional dancers and musicians', title: 'Kerala · music and movement' },
 ];
 
 export default function MuralGallery() {
