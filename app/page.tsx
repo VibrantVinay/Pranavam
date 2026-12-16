@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ArrowDown, ArrowRight, ArrowUpRight, Flower2, MapPin, Sparkles } from 'lucide-react';
 import MuralScroll from './components/MuralScroll';
+import MuralGallery from './components/MuralGallery';
 
 export default function Home() {
   return <>
@@ -49,8 +50,10 @@ export default function Home() {
 
     <section className="home-choroonu section-wrap">
       <div className="home-choroonu-copy"><div className="eyebrow eyebrow-olive"><i /> A FIRST BITE, A BLESSED BEGINNING</div><h2>A day for your little one.<br /><em>A memory for everyone.</em></h2><p>Choroonu, also called annaprashan, marks a child’s first taste of solid food. At Guruvayur Temple the ceremony is offered before Guruvayurappan. The temple conducts the ritual; Pranavam is your nearby place to return to, rest, and be with family.</p><Link className="btn btn-green" href="/celebrations">Explore the choroonu guide <ArrowRight size={16} /></Link></div>
-      <div className="mural-card"><div className="mural-art" role="img" aria-label="Original Kerala mural-inspired Krishna and lotus illustration" /><div className="mural-card-caption"><span>INSPIRED BY KERALA MURAL TRADITIONS</span><span>Hand-drawn for Pranavam</span></div></div>
+      <div className="mural-card"><div className="mural-art" role="img" aria-label="Original Kerala mural of Guruvayurappan, Lord Vishnu, surrounded by lotus and curling vines" /><div className="mural-card-caption"><span>AN ORIGINAL KERALA MURAL</span><span>Guruvayurappan, Lord Vishnu</span></div></div>
     </section>
+
+    <MuralGallery />
 
     <section className="home-note"><MuralScroll className="note-mural" speed={0.1}><span>✿</span></MuralScroll><div className="eyebrow eyebrow-light"><i /> MAKE ROOM FOR YOUR PEOPLE</div><h2>Temple first.<br /><em>Then, together.</em></h2><p>Planning for a larger family group? Tell us what your day needs. We can help you think through a stay and the practical details around Guruvayur. Temple arrangements and any event venue must be confirmed with the relevant providers.</p><Link className="btn btn-sandal" href="/contact">Talk with our family <ArrowUpRight size={16} /></Link></section>
 
