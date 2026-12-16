@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { ArrowDown, ArrowRight, ArrowUpRight, Flower2, MapPin, Sparkles } from 'lucide-react';
 import MuralScroll from './components/MuralScroll';
 import MuralGallery from './components/MuralGallery';
@@ -6,7 +7,7 @@ import MuralGallery from './components/MuralGallery';
 export default function Home() {
   return <>
     <section className="home-hero" id="top">
-      <div className="home-hero-photo" role="img" aria-label="Guruvayur Sri Krishna Temple in Kerala" />
+      <Image className="home-hero-photo" src={templePhoto} alt="Guruvayur Sri Krishna Temple in Kerala" fill priority sizes="100vw" />
       <div className="home-hero-shade" />
       <MuralScroll className="hero-mural hero-mural-a" speed={0.14}><span>✿</span></MuralScroll>
       <MuralScroll className="hero-mural hero-mural-b" speed={-0.09}><span>❋</span></MuralScroll>
