@@ -1,4 +1,4 @@
-# Pranavam — Homestay & Celebrations
+# Pranavam : Homestay & Celebrations
 
 A responsive, multilingual landing site for Pranavam, built with Next.js. The brief is based on the provided screenshots: a Kerala homestay and celebration venue, choroonu and family events, capacity up to 250 guests, and English, Malayalam, Tamil and Telugu copy.
 
