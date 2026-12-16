@@ -4,7 +4,7 @@ import { ArrowDown, ArrowRight, ArrowUpRight, Flower2, MapPin, Sparkles } from '
 import MuralScroll from './components/MuralScroll';
 import MuralGallery from './components/MuralGallery';
 
-const templePhoto = 'https://www.keralatourism.org/images/picture/large/Guruvayur_Temple_2796.jpg';
+const templePhoto = '/guruvayur-temple.jpg';
 
 export default function Home() {
   return <>
