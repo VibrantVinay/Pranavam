@@ -43,6 +43,9 @@ body{position:relative}
 @media(max-width:800px){.mural-gallery{padding:70px 6%}.mural-gallery-track{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.mural-tile:nth-child(4),.mural-tile:nth-child(5){display:none}}
 @media(max-width:520px){.mural-gallery{padding:62px 6%}.mural-gallery-track{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.mural-tile:nth-child(3){display:none}.mural-tile:nth-child(4){display:block}.mural-tile:nth-child(5){display:none}.mural-tile:nth-child(even){margin-top:24px}.mural-tile figcaption b{font-size:11px}.mural-tile figcaption span{font-size:5px}}
 
+.reservation-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}.whatsapp-button{background:#168b55;color:white}.whatsapp-button:hover{background:#0d7042}.reservation-actions .btn{flex:1;white-space:normal;line-height:1.35}
+@media(max-width:520px){.reservation-actions{display:grid}.reservation-actions .btn{width:100%}}
+
 @keyframes petal-float{from{translate:0 -5px}to{translate:0 9px}}.hero-mural,.banner-mural,.intro-lotus,.band-mural,.note-mural,.steps-mural,.amenities-mural,.values-mural,.food-mural,.story-flower{animation:petal-float 7s ease-in-out infinite alternate}
 
 .banner-credit{position:absolute;bottom:12px;right:14px;z-index:3;color:rgba(255,255,255,.72);font-size:8px}.banner-credit:hover{text-decoration:underline}.home-intro,.family-note,.recognition,.food-intro,.stay-intro,.contact-page,.source-note,.story-section{background-image:linear-gradient(rgba(255,253,248,.93),rgba(255,253,248,.93)),url('/kerala-vine.svg');background-size:auto,148px}
