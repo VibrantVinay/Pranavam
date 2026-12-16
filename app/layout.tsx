@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import './globals.css';
 import { SiteFooter, SiteHeader } from './components/SiteChrome';
+import MuralAtmosphere from './components/MuralAtmosphere';
 
 export const metadata: Metadata = {
   title: 'Pranavam Cheruthayoor Mana | A Heritage Home in Guruvayur',
@@ -9,5 +10,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body><SiteHeader/><main>{children}</main><SiteFooter/></body></html>;
+  return <html lang="en"><body><MuralAtmosphere/><SiteHeader/><main>{children}</main><SiteFooter/></body></html>;
 }
