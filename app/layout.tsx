@@ -1,12 +1,13 @@
 import type { Metadata } from 'next';
 import './globals.css';
+import { SiteFooter, SiteHeader } from './components/SiteChrome';
 
 export const metadata: Metadata = {
-  title: 'Pranavam | A little piece of Kerala, made for gathering',
-  description: 'A warm Kerala homestay and intimate celebration space. Host your choroonu, family function or gathering for up to 250 guests.',
-  openGraph: { title: 'Pranavam — stay, celebrate, belong', description: 'A little piece of Kerala, made for gathering.', type: 'website' },
+  title: 'Pranavam Cheruthayoor Mana | A Heritage Home in Guruvayur',
+  description: 'Stay with Pranavam Cheruthayoor Mana near Guruvayur Temple. Discover our heritage home, plan your family pilgrimage, and read our choroonu guide.',
+  openGraph: { title: 'Pranavam Cheruthayoor Mana', description: 'A heritage home near Guruvayur Temple, made for family and faith.', type: 'website' },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body>{children}</body></html>;
+  return <html lang="en"><body><SiteHeader/><main>{children}</main><SiteFooter/></body></html>;
 }
