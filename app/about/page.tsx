@@ -21,7 +21,7 @@ export default function AboutPage() {
             <em>Thoughtful events.</em>
           </>
         }
-        intro="Pranavam Events grows out of Pranavam Cheruthayoor Mana — a restored heritage family home in North Nada, Guruvayur, welcoming pilgrims and celebrating family milestones."
+        intro="Pranavam Events grows out of Pranavam Cheruthayoor Mana, a restored heritage family home in North Nada, Guruvayur, welcoming pilgrims and celebrating family milestones."
         image="/guruvayur-temple.jpg"
         imageAlt="Guruvayur Temple in Kerala"
       />
@@ -50,7 +50,7 @@ export default function AboutPage() {
             temple wedding.
           </p>
           <p style={{ color: 'var(--jaggery-soft)' }}>
-            Pranavam Events is an independent family event management team — not part of temple
+            Pranavam Events is an independent family event management team, not part of temple
             administration. We handle all the joyful arrangements around your temple darshan in
             Malayalam, Tamil, Telugu, and English.
           </p>
@@ -75,7 +75,7 @@ export default function AboutPage() {
               <Heart size={26} />
               <h3>Atithi Devo Bhava</h3>
               <p>
-                Every baby, parent, and grandparent is welcomed as our own family — with calm
+                Every baby, parent, and grandparent is welcomed as our own family, with calm
                 timing, honest pricing, and warm smiles.
               </p>
             </article>
@@ -93,7 +93,7 @@ export default function AboutPage() {
               </span>
               <h3>Rooted in North Nada</h3>
               <p>
-                Right beside Guruvayur Temple and our sister homestay, Pranavam Cheruthayoor Mana —
+                Right beside Guruvayur Temple and our sister homestay, Pranavam Cheruthayoor Mana,
                 keeping travel effortless for families.
               </p>
             </article>
@@ -121,7 +121,7 @@ export default function AboutPage() {
           <h2>Stay with our family at Pranavam Homestay.</h2>
           <p style={{ color: 'var(--jaggery-soft)' }}>
             Our sister heritage property, Pranavam Homestay, is recognised as a Silver House by the
-            Department of Tourism, Government of Kerala — making it easy for event guests to rest
+            Department of Tourism, Government of Kerala, making it easy for event guests to rest
             just minutes from the temple.
           </p>
           <a

@@ -6,7 +6,7 @@ import MuralScroll from '../components/MuralScroll';
 export const metadata = {
   title: 'Choroonu (Annaprasham) Event Management | Pranavam Events Guruvayur',
   description:
-    'Complete family event management for Choroonu (ചോറൂണ് · சோறூணு · అన్నప్రాశన) in Guruvayur — venues, Sadhya, Palada Payasam, floral decor, photography, and stage shows.',
+    'Complete family event management for Choroonu (ചോറൂണ് · சோறூணு · అన్నప్రాశన) in Guruvayur: venues, Sadhya, Palada Payasam, floral decor, photography, and stage shows.',
 };
 
 export default function CelebrationsPage() {
@@ -39,7 +39,7 @@ export default function CelebrationsPage() {
         </div>
         <div className="guide-body">
           <p>
-            Choroonu (Annaprasham) celebrates a baby’s very first taste of solid food — tender rice
+            Choroonu (Annaprasham) celebrates a baby’s very first taste of solid food: tender rice
             and sweet payasam offered before Guruvayurappan. Families travel from Kerala, Tamil Nadu,
             Andhra, Telangana, and around the globe for this single luminous morning.
           </p>
@@ -157,7 +157,7 @@ export default function CelebrationsPage() {
               Does Pranavam Events conduct the temple ritual itself? <span>+</span>
             </summary>
             <p>
-              No — the sacred ritual inside Guruvayur Temple is conducted exclusively by Guruvayur
+              No. The sacred ritual inside Guruvayur Temple is conducted exclusively by Guruvayur
               Devaswom. Pranavam Events coordinates everything before and after: venues, Sadhya
               feasts, floral decor, photography, classical stage programs, and family stays.
             </p>
@@ -176,7 +176,7 @@ export default function CelebrationsPage() {
               Can we add a classical stage program or Chenda Melam? <span>+</span>
             </summary>
             <p>
-              Absolutely — from soothing Carnatic vocals and Mohiniyattam recitals to vibrant
+              Absolutely, from soothing Carnatic vocals and Mohiniyattam recitals to vibrant
               Chenda Melam welcomes, sound systems, and floral stage backdrops.
             </p>
           </details>

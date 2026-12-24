@@ -7,7 +7,7 @@ import { LangProvider } from './lib/i18n';
 export const metadata: Metadata = {
   title: 'Pranavam Events Guruvayur | Choroonu, Sadhya, Stage Shows & Weddings',
   description:
-    'Guruvayur’s trusted family event management team for Choroonu (Annaprasham), classical stage programs, authentic Palada Payasam Sadhya feasts, and traditional weddings — by Pranavam Cheruthayoor Mana.',
+    'Guruvayur’s trusted family event management team for Choroonu (Annaprasham), classical stage programs, authentic Palada Payasam Sadhya feasts, and traditional weddings by Pranavam Cheruthayoor Mana.',
   openGraph: {
     title: 'Pranavam Events · Guruvayur',
     description:

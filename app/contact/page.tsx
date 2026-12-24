@@ -20,7 +20,7 @@ export default function ContactPage() {
             <em>your celebration.</em>
           </>
         }
-        intro="Choroonu (ചോറൂണ് · சோறூணு · అన్నప్రాశన), stage programs, Sadhya feasts, or weddings in Guruvayur — our family team is here in four languages."
+        intro="Choroonu (ചോറൂണ് · சோறூணு · అన్నప్రాశన), stage programs, Sadhya feasts, or weddings in Guruvayur. Our family team is here in four languages."
         image="/guruvayur-temple.jpg"
         imageAlt="Guruvayur temple courtyard"
       />
