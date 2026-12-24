@@ -1,65 +1,297 @@
+'use client';
+
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowDown, ArrowRight, ArrowUpRight, Flower2, MapPin, Sparkles } from 'lucide-react';
-import MuralScroll from './components/MuralScroll';
+import { ArrowRight, ArrowUpRight, MapPin, MessageCircle, Sparkles, Star } from 'lucide-react';
+import { useLang } from './lib/i18n';
+import SadhyaLeaf from './components/SadhyaLeaf';
 import MuralGallery from './components/MuralGallery';
 
-const templePhoto = '/guruvayur-temple.jpg';
-
 export default function Home() {
-  return <>
-    <section className="home-hero" id="top">
-      <Image className="home-hero-photo" src={templePhoto} alt="Guruvayur Sri Krishna Temple in Kerala" fill priority sizes="100vw" />
-      <div className="home-hero-shade" />
-      <MuralScroll className="hero-mural hero-mural-a" speed={0.14}><span>✿</span></MuralScroll>
-      <MuralScroll className="hero-mural hero-mural-b" speed={-0.09}><span>❋</span></MuralScroll>
-      <div className="home-hero-copy">
-        <div className="eyebrow eyebrow-light"><i /> A HERITAGE HOME IN GURUVAYUR</div>
-        <h1>Come for the blessing.<br /><em>Stay for the warmth.</em></h1>
-        <p>At Pranavam Cheruthayoor Mana, a restored Kerala home welcomes your family just moments from Guruvayur Temple.</p>
-        <div className="hero-actions"><Link className="btn btn-sandal" href="/stay">Discover the home <ArrowUpRight size={17} /></Link><Link className="hero-underlink" href="/celebrations">Plan a temple celebration <ArrowDown size={15} /></Link></div>
-        <div className="hero-location"><MapPin size={14} /> North Nada, Guruvayur, Kerala</div>
+  const { t } = useLang();
+
+  const choroonuWhatsApp = `https://wa.me/919961490035?text=${encodeURIComponent(
+    'Namaskaram Pranavam Events! We would like to plan a Choroonu (Annaprasham) celebration in Guruvayur. Please share packages and availability.'
+  )}`;
+
+  const tickerItems = [...t.ticker, ...t.ticker];
+
+  return (
+    <>
+      {/* ═══ 1. CREAMY GURUVAYUR MURAL HERO ═══ */}
+      <section className="home-hero" id="top">
+        <Image
+          className="home-hero-mural-bg"
+          src="/mural-hero-banner.jpg"
+          alt="Panoramic traditional Kerala mural with jasmine garlands, emerald banana leaves, lotuses, peacock feathers, and glowing nilavilakku lamps"
+          fill
+          priority
+          sizes="100vw"
+        />
+        <div className="home-hero-glaze" aria-hidden="true" />
+
+        <div className="home-hero-grid">
+          <div className="home-hero-copy">
+            <div className="eyebrow eyebrow-olive">
+              <i /> {t.hero.eyebrow}
+            </div>
+
+            <h1>
+              {t.hero.titleLine1}
+              <em>{t.hero.titleEm}</em>
+            </h1>
+
+            <div className="hero-multi-ribbon" aria-label="Choroonu in Malayalam, Tamil, Telugu and English">
+              <Sparkles size={14} color="#bc4b35" />
+              <span>{t.hero.multilingualLine}</span>
+            </div>
+
+            <p>{t.hero.desc}</p>
+
+            <div className="hero-actions">
+              <Link className="btn btn-leaf" href="/celebrations">
+                {t.hero.primaryCta} <ArrowRight size={17} />
+              </Link>
+              <a className="btn btn-cream-outline" href="#events">
+                {t.hero.secondaryCta} <ArrowUpRight size={16} />
+              </a>
+            </div>
+
+            <div className="hero-meta-row">
+              <span>
+                <MapPin size={15} /> {t.hero.location}
+              </span>
+              <span>
+                <Star size={14} fill="#ecc05b" color="#d89b2d" /> {t.hero.badgeRating}
+              </span>
+            </div>
+          </div>
+
+          <div className="hero-mural-showcase">
+            <div className="hero-stamp-pill" aria-hidden="true">
+              <span>{t.hero.stampMain}</span>
+              <small>{t.hero.stampSub}</small>
+            </div>
+
+            <div className="hero-mural-frame">
+              <div className="hero-mural-img-wrap">
+                <Image
+                  src="/mural-choroonu.jpg"
+                  alt="Authentic Kerala mural depicting the joyful Choroonu first-rice ceremony in Guruvayur"
+                  fill
+                  priority
+                  sizes="(max-width: 860px) 85vw, 380px"
+                />
+              </div>
+              <div className="hero-mural-caption">
+                <div>
+                  <small>#1 SIGNATURE CEREMONY</small>
+                  <b>{t.hero.badgeChoroonu}</b>
+                </div>
+                <span style={{ color: 'var(--hibiscus)', fontSize: 18 }}>✿</span>
+              </div>
+            </div>
+
+            <div className="hero-floating-chip">
+              <span className="chip-dot" aria-hidden="true">🍚</span>
+              <div>
+                <small>4 LANGUAGES</small>
+                <b>ML · TA · TE · EN</b>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ═══ 2. MARQUEE TICKER ═══ */}
+      <div className="ticker" aria-label="Pranavam Events specialties">
+        <div className="ticker-track">
+          {tickerItems.map((item, idx) => (
+            <span key={`${item}-${idx}`} style={{ display: 'inline-flex', alignItems: 'center', gap: 38 }}>
+              {item}
+              <span className="dot" aria-hidden="true">✿</span>
+            </span>
+          ))}
+        </div>
       </div>
-      <a className="photo-credit" href="https://www.keralatourism.org/photo-gallery/guruvayur-temple-ernakulam/2796" target="_blank" rel="noreferrer">Temple image · Kerala Tourism</a>
-      <div className="hero-stamp"><span>സ്വാഗതം</span><small>YOU ARE WELCOME</small></div>
-    </section>
 
-    <div className="ticker" aria-label="A Kerala home for family and faith"><span>✿</span> A HOME FOR FAMILY & FAITH <span>✺</span> NEAR GURUVAYUR TEMPLE <span>✿</span> ROOTED IN KERALA <span>✺</span> A HOME FOR FAMILY & FAITH <span>✿</span></div>
+      {/* ═══ 3. #1 PRIORITY: CHOROONU SPOTLIGHT ═══ */}
+      <section className="section-wrap choroonu-spotlight" id="choroonu">
+        <div className="choroonu-mural-stage">
+          <div className="mural-card-ornate">
+            <div className="mural-card-media">
+              <Image
+                src="/mural-choroonu.jpg"
+                alt="Mother feeding smiling baby rice and payasam during Choroonu ceremony, painted in Guruvayur Kerala mural style"
+                fill
+                sizes="(max-width: 860px) 92vw, 42vw"
+              />
+            </div>
+            <div className="mural-card-caption">
+              <span>{t.choroonuSpotlight.muralLabel}</span>
+              <span>{t.choroonuSpotlight.muralTitle}</span>
+            </div>
+          </div>
+        </div>
 
-    <section className="home-intro section-wrap">
-      <div className="home-intro-visual">
-        <div className="temple-photo" role="img" aria-label="Traditional architecture at Guruvayur Temple" />
-        <MuralScroll className="intro-lotus" speed={0.08}><span>❁</span></MuralScroll>
-        <div className="caption-chip"><span className="caption-kicker">CHERUTHAYOOR MANA</span><span>A living Kerala heritage home</span></div>
-      </div>
-      <div className="home-intro-copy">
-        <div className="eyebrow eyebrow-olive"><i /> OUR HOME, OUR STORY</div>
-        <h2>A little closer<br />to what matters.</h2>
-        <p>Pranavam is a traditional mana, thoughtfully restored for today’s families. We belong to one of the thirteen families with a hereditary connection to Guruvayur Temple, a story we carry with humility and care.</p>
-        <p>Come together for a child’s first rice ceremony, a pilgrimage, or a few slower days in the town of Guruvayur.</p>
-        <Link className="inline-link" href="/about">Meet the family <ArrowRight size={16} /></Link>
-      </div>
-    </section>
+        <div className="choroonu-copy">
+          <div className="eyebrow eyebrow-hibiscus">
+            <i /> {t.choroonuSpotlight.eyebrow}
+          </div>
+          <h2>
+            {t.choroonuSpotlight.title}
+            <br />
+            <em>{t.choroonuSpotlight.titleEm}</em>
+          </h2>
+          <span className="multi-sub">{t.choroonuSpotlight.subtitleMulti}</span>
+          <p className="lead-para">{t.choroonuSpotlight.lead}</p>
+          <p>{t.choroonuSpotlight.body}</p>
 
-    <section className="experience-band">
-      <div className="experience-heading"><div className="eyebrow eyebrow-light"><i /> THE PRANAVAM EXPERIENCE</div><h2>For the moments<br /><em>you carry home.</em></h2></div>
-      <div className="experience-grid">
-        <Link className="experience-card" href="/celebrations"><span className="experience-num">01</span><span className="experience-icon">✽</span><h3>Choroonu at Guruvayur</h3><p>Understand the first-rice ritual and plan a calmer temple visit with the family.</p><span className="card-link">PLAN YOUR VISIT <ArrowUpRight size={14} /></span></Link>
-        <Link className="experience-card experience-card-cream" href="/food"><span className="experience-num">02</span><span className="experience-icon">❋</span><h3>Food with meaning</h3><p>Learn about choroonu offerings and the temple’s prasada oottu tradition.</p><span className="card-link">EXPLORE THE FOOD <ArrowUpRight size={14} /></span></Link>
-        <Link className="experience-card" href="/stay"><span className="experience-num">03</span><span className="experience-icon">⌂</span><h3>Rest near the temple</h3><p>Return to the ease of a private, heritage-style family home in North Nada.</p><span className="card-link">SEE THE HOME <ArrowUpRight size={14} /></span></Link>
-      </div>
-      <MuralScroll className="band-mural" speed={-0.06}><span>❋</span></MuralScroll>
-    </section>
+          <div className="highlight-grid">
+            {t.choroonuSpotlight.highlights.map((item) => (
+              <div key={item.title} className="highlight-pill">
+                <h4>{item.title}</h4>
+                <p>{item.desc}</p>
+              </div>
+            ))}
+          </div>
 
-    <section className="home-choroonu section-wrap">
-      <div className="home-choroonu-copy"><div className="eyebrow eyebrow-olive"><i /> A FIRST BITE, A BLESSED BEGINNING</div><h2>A day for your little one.<br /><em>A memory for everyone.</em></h2><p>Choroonu, also called annaprashan, marks a child’s first taste of solid food. At Guruvayur Temple the ceremony is offered before Guruvayurappan. The temple conducts the ritual; Pranavam is your nearby place to return to, rest, and be with family.</p><Link className="btn btn-green" href="/celebrations">Explore the choroonu guide <ArrowRight size={16} /></Link></div>
-      <div className="mural-card"><div className="mural-art" role="img" aria-label="Original Kerala mural of Guruvayurappan, Lord Vishnu, surrounded by lotus and curling vines" /><div className="mural-card-caption"><span>AN ORIGINAL KERALA MURAL</span><span>Guruvayurappan, Lord Vishnu</span></div></div>
-    </section>
+          <div className="cta-cluster">
+            <a className="btn whatsapp-button" href={choroonuWhatsApp} target="_blank" rel="noreferrer">
+              <MessageCircle size={17} /> {t.choroonuSpotlight.primaryCta}
+            </a>
+            <Link className="inline-link" href="/celebrations">
+              {t.choroonuSpotlight.secondaryCta} <ArrowRight size={15} />
+            </Link>
+          </div>
+        </div>
+      </section>
 
-    <MuralGallery />
+      <div className="kasavu-strip" aria-hidden="true" />
 
-    <section className="home-note"><MuralScroll className="note-mural" speed={0.1}><span>✿</span></MuralScroll><div className="eyebrow eyebrow-light"><i /> MAKE ROOM FOR YOUR PEOPLE</div><h2>Temple first.<br /><em>Then, together.</em></h2><p>Planning for a larger family group? Tell us what your day needs. We can help you think through a stay and the practical details around Guruvayur. Temple arrangements and any event venue must be confirmed with the relevant providers.</p><Link className="btn btn-sandal" href="/contact">Talk with our family <ArrowUpRight size={16} /></Link></section>
+      {/* ═══ 4. ALL EVENT SERVICES · BANANA LEAF EMERALD BAND ═══ */}
+      <section className="services-band" id="events">
+        <div className="section-wrap">
+          <div className="eyebrow eyebrow-light">
+            <i /> {t.services.eyebrow}
+          </div>
+          <div className="section-heading">
+            <h2>
+              {t.services.title} <em>{t.services.titleEm}</em>
+            </h2>
+          </div>
+          <p className="section-subtitle">{t.services.subtitle}</p>
 
-    <section className="home-practical section-wrap"><div className="practical-title"><div className="eyebrow eyebrow-olive"><i /> START HERE</div><h2>Easy to find.<br />Easy to feel at home.</h2></div><div className="practical-details"><div><span>01 / LOCATION</span><p>Perumpilavil Road, North Nada, Guruvayur, Kerala</p></div><div><span>02 / TEMPLE VISIT</span><p>Check the latest timings, offerings, and visitor guidance with Guruvayur Devaswom before travelling.</p></div><Link className="inline-link" href="/contact">Get directions and contact details <ArrowRight size={16} /></Link></div></section>
-  </>;
+          <div className="services-grid">
+            {t.services.items.map((service) => (
+              <Link
+                key={service.num}
+                href={service.href}
+                className={service.featured ? 'service-card featured' : 'service-card'}
+              >
+                <div className="service-card-top">
+                  <span className="service-num">{service.num} / {service.tag}</span>
+                  {service.featured && (
+                    <span className="service-priority-badge">{t.services.priorityTag}</span>
+                  )}
+                </div>
+                <h3>{service.title}</h3>
+                <span className="service-multi">{service.multiTitle}</span>
+                <p>{service.desc}</p>
+                <span className="service-cta">
+                  {service.cta} <ArrowUpRight size={16} />
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <div className="kasavu-strip" aria-hidden="true" />
+
+      {/* ═══ 5. INTERACTIVE CREAMY SADHYA BANANA LEAF ═══ */}
+      <SadhyaLeaf />
+
+      {/* ═══ 6. EXPANDED KERALA MURAL GALLERY + LIGHTBOX ═══ */}
+      <MuralGallery />
+
+      <div className="kasavu-strip" aria-hidden="true" />
+
+      {/* ═══ 7. ROOTED IN GURUVAYUR · HERITAGE & STATS ═══ */}
+      <section className="section-wrap heritage-split">
+        <div className="heritage-photo-card">
+          <div className="heritage-photo-wrap">
+            <Image
+              src="/guruvayur-temple.jpg"
+              alt="Traditional Kerala temple courtyard with glowing brass nilavilakku lamps and murals"
+              fill
+              sizes="(max-width: 860px) 92vw, 44vw"
+            />
+          </div>
+          <div className="mural-card-caption">
+            <span>NORTH NADA, GURUVAYUR</span>
+            <span>Cheruthayoor Mana Heritage</span>
+          </div>
+        </div>
+
+        <div>
+          <div className="eyebrow eyebrow-olive">
+            <i /> {t.whyUs.eyebrow}
+          </div>
+          <div className="section-heading">
+            <h2>
+              {t.whyUs.title} <em>{t.whyUs.titleEm}</em>
+            </h2>
+          </div>
+          <p style={{ color: 'var(--jaggery-soft)', fontSize: 15.5 }}>{t.whyUs.desc}</p>
+
+          <div className="stats-grid-4">
+            {t.whyUs.stats.map((stat) => (
+              <div key={stat.label} className="stat-pill">
+                <b>{stat.value}</b>
+                <span>{stat.label}</span>
+              </div>
+            ))}
+          </div>
+
+          <div className="cta-cluster">
+            <Link className="btn btn-leaf" href="/about">
+              {t.whyUs.cta} <ArrowRight size={16} />
+            </Link>
+            <a
+              className="inline-link"
+              href="https://www.pranavamhomestay.in"
+              target="_blank"
+              rel="noreferrer"
+            >
+              {t.whyUs.homestayCta} <ArrowUpRight size={15} />
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* ═══ 8. BOOKING CALL TO ACTION BAND ═══ */}
+      <section className="booking-cta-band">
+        <div className="booking-cta-inner">
+          <div className="eyebrow eyebrow-cream">
+            <i /> {t.bookingBanner.eyebrow}
+          </div>
+          <h2>
+            {t.bookingBanner.title}
+            <br />
+            <em>{t.bookingBanner.titleEm}</em>
+          </h2>
+          <p>{t.bookingBanner.desc}</p>
+          <div className="cta-row">
+            <Link className="btn btn-kasavu" href="/contact">
+              {t.bookingBanner.cta} <ArrowUpRight size={16} />
+            </Link>
+            <a className="cta-quiet" href="tel:+919961490035">
+              Call +91 99614 90035
+            </a>
+          </div>
+        </div>
+      </section>
+    </>
+  );
 }

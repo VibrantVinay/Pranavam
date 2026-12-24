@@ -1,18 +1,196 @@
 import Link from 'next/link';
-import { ArrowRight, ArrowUpRight, Baby, CalendarDays, Camera, Check, HeartHandshake, MapPin } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Baby, CalendarDays, Check, HeartHandshake, Sparkles } from 'lucide-react';
 import PageBanner from '../components/PageBanner';
 import MuralScroll from '../components/MuralScroll';
 
-const templePhoto = 'https://www.keralatourism.org/images/picture/large/Guruvayur_Temple_2796.jpg';
-
-export const metadata = { title: 'Choroonu at Guruvayur Temple | Pranavam', description: 'A family-friendly guide to planning your child’s choroonu at Guruvayur Temple, with a quiet nearby place to stay.' };
+export const metadata = {
+  title: 'Choroonu (Annaprasham) Event Management | Pranavam Events Guruvayur',
+  description:
+    'Complete family event management for Choroonu (ചോറൂണ് · சோறூணு · అన్నప్రాశన) in Guruvayur — venues, Sadhya, Palada Payasam, floral decor, photography, and stage shows.',
+};
 
 export default function CelebrationsPage() {
-  return <>
-    <PageBanner eyebrow="A FAMILY GUIDE" title={<>A first taste.<br/><em>A day to treasure.</em></>} intro="Choroonu at Guruvayur Temple is a cherished first-rice ceremony for a child. Here is a gentle guide to planning the day with your family." image={templePhoto} imageAlt="Guruvayur Temple at dusk, Kerala Tourism"/>
-    <section className="guide-intro section-wrap"><div><div className="eyebrow eyebrow-olive"><i/> THE RITUAL</div><h2>What is choroonu?</h2></div><div className="guide-body"><p>Choroonu, also called annaprashan, marks a baby’s first introduction to solid food. Families bring the child to Guruvayur Temple for a simple, meaningful ceremony before Guruvayurappan. The moment is small, but it often brings generations of a family together.</p><p>The ceremony itself is conducted by the temple. Pranavam is an independent nearby homestay where your family can rest around the visit. We do not book temple offerings or represent the Devaswom.</p><Link className="text-link-dark" href="/contact">Ask about a stay for your family <ArrowRight size={15}/></Link></div></section>
-    <section className="steps-section"><div className="section-wrap"><div className="eyebrow eyebrow-light"><i/> A CALMER WAY TO PLAN</div><h2>Three gentle steps<br/><em>for the day.</em></h2><div className="steps-grid"><article><span className="step-icon"><CalendarDays/></span><small>01 / CHECK WITH THE TEMPLE</small><h3>Confirm the current details</h3><p>Ask Guruvayur Devaswom directly about available dates, ceremony timings, current booking steps, and the rules for your visit. Festival days and temple schedules can change.</p><a href="https://guruvayurdevaswom.in/" target="_blank" rel="noreferrer">Guruvayur Devaswom <ArrowUpRight size={13}/></a></article><article><span className="step-icon"><Baby/></span><small>02 / PACK FOR YOUR BABY</small><h3>Keep little needs close</h3><p>Bring the child’s essentials, a change of clothes, and anything your family needs between feeds or naps. Ask the temple what food is included and what families may bring.</p><span className="step-note"><Check size={14}/> Confirm the current temple guidance before travel.</span></article><article><span className="step-icon"><HeartHandshake/></span><small>03 / GIVE YOUR FAMILY SPACE</small><h3>Plan a soft landing</h3><p>Build in time to arrive, settle your family, and pause after the ceremony. A nearby homestay makes it easier to rest before the journey home.</p><Link href="/stay">See Pranavam <ArrowRight size={14}/></Link></article></div></div><MuralScroll className="steps-mural" speed={-0.06}><span>❁</span></MuralScroll></section>
-    <section className="family-note section-wrap"><div className="family-note-art"><div className="temple-photo temple-photo-close"/><span>GURUVAYUR<br/>TEMPLE TOWN</span></div><div className="family-note-copy"><div className="eyebrow eyebrow-olive"><i/> MAKE SPACE FOR THE WHOLE FAMILY</div><h2>For the baby, the parents, and everyone who came along.</h2><p>Travelling with grandparents, cousins, or a larger family group? Share your dates and needs with us. We can discuss accommodation and help you plan your stay. Any function, hall, catering, and temple arrangements must be confirmed with their respective providers.</p><div className="group-callout"><span>FAMILY GROUPS</span><b>Up to 250 guests</b><small>Discuss requirements with us. Venue and service capacity depend on separate confirmation.</small></div><Link className="btn btn-green" href="/contact">Talk through your plans <ArrowRight size={15}/></Link></div></section>
-    <section className="faq-section section-wrap"><div className="faq-heading"><div className="eyebrow eyebrow-olive"><i/> GOOD TO KNOW</div><h2>A few kind reminders.</h2></div><div className="faq-list"><details><summary>Does Pranavam conduct the choroonu? <span>+</span></summary><p>No. The ceremony is conducted by Guruvayur Temple. Pranavam provides homestay accommodation and independent visitor information only.</p></details><details><summary>Are dates, timings, and fees fixed? <span>+</span></summary><p>Temple schedules, booking procedures, and fees can change. Please confirm the latest details directly with Guruvayur Devaswom before you travel.</p></details><details><summary>Can we celebrate with up to 250 people at the homestay? <span>+</span></summary><p>The homestay is a place to stay, not an event hall. If your family gathering includes up to 250 guests, contact us to discuss your needs and confirm a suitable separate venue.</p></details><details><summary>Where can I learn about the food? <span>+</span></summary><p>Our <Link href="/food">Guruvayur food guide</Link> explains the difference between the baby’s first-food ritual and the temple’s community meal.</p></details></div></section>
-  </>;
+  return (
+    <>
+      <PageBanner
+        eyebrow="#1 SPECIALTY · ചോറൂണ് · சோறூணு · అన్నప్రాశన"
+        title={
+          <>
+            A baby’s first taste.
+            <br />
+            <em>Celebrated in gold.</em>
+          </>
+        }
+        intro="More than weddings, Choroonu is the heart of Pranavam Events. We orchestrate every warm detail around your child’s Guruvayur temple blessing so three generations simply smile."
+        image="/guruvayur-temple.jpg"
+        imageAlt="Guruvayur Temple courtyard"
+      />
+
+      <section className="guide-intro section-wrap">
+        <div>
+          <div className="eyebrow eyebrow-hibiscus">
+            <i /> THE SACRED MILESTONE
+          </div>
+          <h2>
+            What makes Guruvayur
+            <br />
+            <em>Choroonu timeless?</em>
+          </h2>
+        </div>
+        <div className="guide-body">
+          <p>
+            Choroonu (Annaprasham) celebrates a baby’s very first taste of solid food — tender rice
+            and sweet payasam offered before Guruvayurappan. Families travel from Kerala, Tamil Nadu,
+            Andhra, Telangana, and around the globe for this single luminous morning.
+          </p>
+          <p>
+            While Guruvayur Devaswom performs the sacred temple ritual, Pranavam Events manages
+            everything around it: floral halls, brass nilavilakku welcoming setups, seating for
+            grandparents, candid heirloom photography, classical background music, a grand banana
+            leaf Sadhya feast with Palada Payasam, and comfortable homestay suites nearby.
+          </p>
+          <Link className="text-link-dark" href="/contact">
+            Reserve your Choroonu date <ArrowRight size={15} />
+          </Link>
+        </div>
+      </section>
+
+      <section className="steps-section">
+        <div className="section-wrap">
+          <div className="eyebrow eyebrow-light">
+            <i /> EFFORTLESS PLANNING
+          </div>
+          <h2>
+            Three joyful steps
+            <br />
+            <em>to a serene celebration.</em>
+          </h2>
+          <div className="steps-grid">
+            <article>
+              <span className="step-icon">
+                <CalendarDays size={26} />
+              </span>
+              <small>01 / LOCK YOUR TEMPLE MORNING</small>
+              <h3>Confirm the auspicious date</h3>
+              <p>
+                Check available Choroonu token timings directly with Guruvayur Devaswom, then share
+                your date and guest count with Pranavam Events on WhatsApp.
+              </p>
+              <a href="https://guruvayurdevaswom.in/" target="_blank" rel="noreferrer">
+                Guruvayur Devaswom <ArrowUpRight size={13} />
+              </a>
+            </article>
+            <article>
+              <span className="step-icon">
+                <Baby size={26} />
+              </span>
+              <small>02 / TAILOR THE CELEBRATION</small>
+              <h3>Choose decor, feast & music</h3>
+              <p>
+                Pick your banana-leaf Sadhya menu with creamy Palada Payasam, jasmine & brass
+                vilakku styling, classical Nadaswaram or stage shows, and family photography.
+              </p>
+              <span className="step-note">
+                <Check size={14} /> Support in Malayalam, Tamil, Telugu & English.
+              </span>
+            </article>
+            <article>
+              <span className="step-icon">
+                <HeartHandshake size={26} />
+              </span>
+              <small>03 / ARRIVE & TREASURE</small>
+              <h3>Celebrate with zero stress</h3>
+              <p>
+                Walk straight from darshan into a welcoming, air-conditioned venue filled with the
+                scent of fresh jasmine, warm lamps, and steaming Sadhya.
+              </p>
+              <Link href="/stay">
+                See Pranavam Homestay <ArrowRight size={14} />
+              </Link>
+            </article>
+          </div>
+        </div>
+        <MuralScroll className="steps-mural" speed={-0.06}>
+          <span>❁</span>
+        </MuralScroll>
+      </section>
+
+      <section className="family-note section-wrap">
+        <div className="family-note-art">
+          <div className="mural-art" role="img" aria-label="Bespoke Kerala mural of Choroonu ceremony" />
+          <span>CHOROONU · FIRST RICE</span>
+        </div>
+        <div className="family-note-copy">
+          <div className="eyebrow eyebrow-olive">
+            <i /> FROM INTIMATE TO GRAND
+          </div>
+          <h2>For the baby, the grandparents, and everyone who came along.</h2>
+          <p>
+            Whether you are hosting 20 close relatives or a joyful 250-guest feast with classical
+            stage performances, we coordinate separate halls, catering teams, seating, parking, and
+            accommodation seamlessly.
+          </p>
+          <div className="group-callout">
+            <span>EVENT & FEAST CAPACITY</span>
+            <b>20 to 250+ Guests</b>
+            <small>
+              Dedicated event halls, Sadhya catering, stage lighting & optional Pranavam Homestay
+              stays coordinated per your guest list.
+            </small>
+          </div>
+          <Link className="btn btn-leaf" href="/contact">
+            <Sparkles size={16} /> Plan Your Choroonu Now
+          </Link>
+        </div>
+      </section>
+
+      <section className="faq-section section-wrap">
+        <div className="faq-heading">
+          <div className="eyebrow eyebrow-olive">
+            <i /> GOOD TO KNOW
+          </div>
+          <h2>Common questions from families.</h2>
+        </div>
+        <div className="faq-list">
+          <details>
+            <summary>
+              Does Pranavam Events conduct the temple ritual itself? <span>+</span>
+            </summary>
+            <p>
+              No — the sacred ritual inside Guruvayur Temple is conducted exclusively by Guruvayur
+              Devaswom. Pranavam Events coordinates everything before and after: venues, Sadhya
+              feasts, floral decor, photography, classical stage programs, and family stays.
+            </p>
+          </details>
+          <details>
+            <summary>
+              Do you assist Tamil and Telugu speaking families? <span>+</span>
+            </summary>
+            <p>
+              Yes! Many families visit Guruvayur from Tamil Nadu, Andhra Pradesh, and Telangana. Our
+              team happily coordinates in Malayalam, Tamil, Telugu, and English.
+            </p>
+          </details>
+          <details>
+            <summary>
+              Can we add a classical stage program or Chenda Melam? <span>+</span>
+            </summary>
+            <p>
+              Absolutely — from soothing Carnatic vocals and Mohiniyattam recitals to vibrant
+              Chenda Melam welcomes, sound systems, and floral stage backdrops.
+            </p>
+          </details>
+          <details>
+            <summary>
+              What food is served in your Choroonu Sadhya? <span>+</span>
+            </summary>
+            <p>
+              Explore our <Link href="/food">Sadhya &amp; Payasam guide</Link> to see the authentic
+              banana-leaf spread topped with slow-simmered creamy Palada Payasam.
+            </p>
+          </details>
+        </div>
+      </section>
+    </>
+  );
 }
