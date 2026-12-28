@@ -1,7 +1,9 @@
 import Link from 'next/link';
-import { ArrowRight, ArrowUpRight, BedDouble, CarFront, CookingPot, Wifi } from 'lucide-react';
+import Image from 'next/image';
+import { ArrowRight, ArrowUpRight, BedDouble, CarFront, CookingPot, Home as HomeIcon, Wifi } from 'lucide-react';
 import PageBanner from '../components/PageBanner';
 import MuralScroll from '../components/MuralScroll';
+import { HOMESTAY_URL } from '../lib/murals';
 
 export const metadata = {
   title: 'Guest Stay Near Guruvayur Temple | Pranavam Events & Homestay',
@@ -27,6 +29,15 @@ export default function StayPage() {
       />
 
       <section className="stay-intro section-wrap">
+        <div className="homestay-logo-banner">
+          <Image
+            src="/pranavam-homestay-logo.png"
+            alt="Pranavam Home Stay official gold logo"
+            width={92}
+            height={92}
+            unoptimized
+          />
+        </div>
         <div className="eyebrow eyebrow-olive">
           <i /> PRANAVAM CHERUTHAYOOR MANA
         </div>
@@ -52,6 +63,14 @@ export default function StayPage() {
             <b>232</b>
             <span>SQ. METRES</span>
           </div>
+        </div>
+        <div className="cta-row" style={{ marginTop: 32 }}>
+          <a className="btn btn-kasavu" href={HOMESTAY_URL} target="_blank" rel="noreferrer">
+            <HomeIcon size={17} /> Book Pranavam Homestay <ArrowUpRight size={15} />
+          </a>
+          <Link className="btn btn-cream-outline" href="/contact">
+            Bundle with an Event <ArrowRight size={15} />
+          </Link>
         </div>
       </section>
 
@@ -103,17 +122,17 @@ export default function StayPage() {
           coordination. For larger groups, we also arrange nearby partner stays.
         </p>
         <div className="cta-row">
-          <Link className="btn btn-kasavu" href="/contact">
-            Enquire Now <ArrowRight size={15} />
-          </Link>
           <a
-            className="cta-quiet"
-            href="https://www.pranavamhomestay.in"
+            className="btn btn-kasavu"
+            href={HOMESTAY_URL}
             target="_blank"
             rel="noreferrer"
           >
-            Official homestay site <ArrowUpRight size={14} />
+            <HomeIcon size={16} /> Book Pranavam Homestay <ArrowUpRight size={15} />
           </a>
+          <Link className="btn btn-cream-outline" href="/contact">
+            Enquire for Event Bundle <ArrowRight size={15} />
+          </Link>
         </div>
       </section>
     </>

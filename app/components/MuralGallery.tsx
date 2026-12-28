@@ -2,75 +2,28 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
-import { X, ZoomIn } from 'lucide-react';
+import Link from 'next/link';
+import { ArrowRight, ZoomIn } from 'lucide-react';
 import { useLang } from '../lib/i18n';
+import { MURALS } from '../lib/murals';
+import MuralLightbox from './MuralLightbox';
 
-interface MuralItem {
-  src: string;
-  alt: string;
-  category: string;
-  title: string;
-  isNew?: boolean;
-}
-
-// All labels carefully verified against actual artwork images!
-const murals: MuralItem[] = [
-  {
-    src: '/mural-choroonu.jpg',
-    alt: 'Bespoke Kerala mural of a mother feeding her baby during the auspicious Choroonu ceremony',
-    category: 'CHOROONU SPECIAL',
-    title: 'Choroonu · First Rice Blessing',
-    isNew: true,
-  },
-  {
-    src: '/mural-sadhya-feast.jpg',
-    alt: 'Bespoke Kerala mural of a lush banana leaf Sadhya feast and creamy Palada Payasam uruli',
-    category: 'SADHYA & PAYASAM',
-    title: 'The Grand Sadhya Feast',
-    isNew: true,
-  },
-  {
-    src: '/mural-wedding-kalyanam.jpg',
-    alt: 'Bespoke Kerala mural of a traditional Guruvayur wedding couple in kasavu silk with jasmine garlands',
-    category: 'GURUVAYUR KALYANAM',
-    title: 'Traditional Temple Wedding',
-    isNew: true,
-  },
-  {
-    src: '/vishnu-kerala-mural.jpg',
-    alt: 'Kerala mural of Guruvayurappan, Lord Vishnu, holding conch and chakra on a lotus',
-    category: 'GURUVAYURAPPAN',
-    title: 'Lord Vishnu · Lotus Grace',
-  },
-  {
-    src: '/mural-saraswati.jpg',
-    alt: 'Kerala mural of Lord Krishna playing the flute beside peacocks under a Kadamba tree',
-    category: 'TEMPLE MURAL',
-    title: 'Krishna · The Forest Flute',
-  },
-  {
-    src: '/mural-kerala-musicians.jpg',
-    alt: 'Kerala mural of traditional temple performers with chenda drum and ilathalam cymbals',
-    category: 'STAGE & RHYTHM',
-    title: 'Chenda & Ilathalam Rhythm',
-  },
-  {
-    src: '/ganesha-kerala-mural.jpg',
-    alt: 'Kerala mural of Lord Ganesha holding a bowl of modak sweets among pink lotuses',
-    category: 'AUSPICIOUS START',
-    title: 'Ganesha · Sacred Beginnings',
-  },
-  {
-    src: '/mural-krishna-flute.jpg',
-    alt: 'Kerala mural of Goddess Gajalakshmi bathed by two white elephants on a blooming lotus',
-    category: 'PROSPERITY',
-    title: 'Gajalakshmi · Lotus Blessing',
-  },
-];
-
-export default function MuralGallery() {
+export default function MuralGallery({ showAll = false }: { showAll?: boolean }) {
   const { t } = useLang();
-  const [active, setActive] = useState<MuralItem | null>(null);
+  const [activeIndex, setActiveIndex] = useState<number | null>(null);
+
+  const displayed = showAll ? MURALS : MURALS.slice(0, 8);
+  const activeMural = activeIndex !== null ? displayed[activeIndex] : null;
+
+  const goPrev = () => {
+    if (activeIndex === null) return;
+    setActiveIndex((activeIndex - 1 + displayed.length) % displayed.length);
+  };
+
+  const goNext = () => {
+    if (activeIndex === null) return;
+    setActiveIndex((activeIndex + 1) % displayed.length);
+  };
 
   return (
     <section className="mural-gallery" id="murals" aria-labelledby="mural-gallery-title">
@@ -90,13 +43,13 @@ export default function MuralGallery() {
       </div>
 
       <div className="mural-gallery-grid">
-        {murals.map((mural) => (
+        {displayed.map((mural, idx) => (
           <button
-            key={mural.src}
+            key={mural.id}
             type="button"
             className="mural-card-btn"
-            onClick={() => setActive(mural)}
-            aria-label={`View ${mural.title}`}
+            onClick={() => setActiveIndex(idx)}
+            aria-label={`View story and details for ${mural.title}`}
           >
             <figure className="mural-tile-figure">
               <div className="mural-tile-image">
@@ -111,43 +64,30 @@ export default function MuralGallery() {
               <figcaption>
                 <span>{mural.category}</span>
                 <b>{mural.title}</b>
+                {showAll && <small className="mural-tile-blurb">{mural.subtitle}</small>}
               </figcaption>
             </figure>
           </button>
         ))}
       </div>
 
-      {active && (
-        <div
-          className="mural-lightbox"
-          role="dialog"
-          aria-modal="true"
-          aria-label={active.title}
-          onClick={() => setActive(null)}
-        >
-          <div className="mural-lightbox-inner" onClick={(e) => e.stopPropagation()}>
-            <button
-              type="button"
-              className="lightbox-close"
-              onClick={() => setActive(null)}
-              aria-label="Close mural view"
-            >
-              <X size={20} />
-            </button>
-            <div className="mural-lightbox-img">
-              <Image src={active.src} alt={active.alt} fill priority unoptimized sizes="90vw" />
-            </div>
-            <div className="mural-lightbox-meta">
-              <div>
-                <small>{active.category}</small>
-                <h3>{active.title}</h3>
-              </div>
-              <span style={{ fontSize: 11, fontWeight: 700, color: 'var(--hibiscus)' }}>
-                PRANAVAM EVENTS
-              </span>
-            </div>
-          </div>
+      {!showAll && (
+        <div style={{ textAlign: 'center', marginTop: 40 }}>
+          <Link className="btn btn-cream-outline" href="/murals">
+            Explore All 10 Murals &amp; Stories <ArrowRight size={16} />
+          </Link>
         </div>
+      )}
+
+      {activeMural && (
+        <MuralLightbox
+          mural={activeMural}
+          index={activeIndex ?? 0}
+          total={displayed.length}
+          onClose={() => setActiveIndex(null)}
+          onPrev={goPrev}
+          onNext={goNext}
+        />
       )}
     </section>
   );

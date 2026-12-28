@@ -1,19 +1,25 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
-import { ArrowUpRight, ChevronDown, Menu, X } from 'lucide-react';
+import { ArrowUpRight, ChevronDown, Home as HomeIcon, Menu, X } from 'lucide-react';
 import { LANG_META, useLang } from '../lib/i18n';
+import { HOMESTAY_URL } from '../lib/murals';
 
-function PranavamEmblem() {
+function PranavamEmblem({ variant = 'header' }: { variant?: 'header' | 'footer' }) {
   return (
-    <svg className="logo-emblem" viewBox="0 0 56 56" aria-hidden="true">
-      <circle cx="28" cy="28" r="25" />
-      <path d="M28 10c5 6 6 11 0 16-6-5-5-10 0-16ZM28 30c8-8 17-7 18 0-2 8-10 10-18 6-8 4-16 2-18-6 1-7 10-8 18 0Z" />
-      <path d="M28 22v23m-7-4c4 0 6 2 7 5 1-3 3-5 7-5" />
-      <circle cx="28" cy="28" r="2" />
-    </svg>
+    <span className={`logo-badge logo-badge-${variant}`} aria-hidden="true">
+      <Image
+        src="/pranavam-logo-mark.png"
+        alt=""
+        width={42}
+        height={52}
+        priority={variant === 'header'}
+        unoptimized
+      />
+    </span>
   );
 }
 
@@ -24,9 +30,9 @@ export function SiteHeader() {
 
   const links = [
     { href: '/celebrations', label: t.nav.choroonu },
-    { href: '/#events', label: t.nav.events },
+    { href: '/events', label: t.nav.events },
     { href: '/food', label: t.nav.sadhya },
-    { href: '/#murals', label: t.nav.murals },
+    { href: '/murals', label: t.nav.murals },
     { href: '/about', label: t.nav.about },
     { href: '/stay', label: t.nav.stay },
   ];
@@ -41,7 +47,14 @@ export function SiteHeader() {
           <span>స్వాగతం</span>
           <span>Welcome</span>
         </div>
-        <span>{t.ribbonLocation}</span>
+        <a
+          href={HOMESTAY_URL}
+          target="_blank"
+          rel="noreferrer"
+          style={{ color: 'var(--kasavu-bright)', display: 'inline-flex', alignItems: 'center', gap: 5 }}
+        >
+          <HomeIcon size={11} /> BOOK HOMESTAY <ArrowUpRight size={11} />
+        </a>
       </div>
 
       <header className="site-header">
@@ -51,7 +64,7 @@ export function SiteHeader() {
           aria-label="Pranavam Events Guruvayur home"
           onClick={() => setOpen(false)}
         >
-          <PranavamEmblem />
+          <PranavamEmblem variant="header" />
           <span className="logo-type">
             pranavam
             <small>{t.brandSub}</small>
@@ -69,6 +82,15 @@ export function SiteHeader() {
               {link.label}
             </Link>
           ))}
+          <a
+            className="nav-mobile-contact"
+            href={HOMESTAY_URL}
+            target="_blank"
+            rel="noreferrer"
+            onClick={() => setOpen(false)}
+          >
+            Book Pranavam Homestay <ArrowUpRight size={15} />
+          </a>
           <Link className="nav-mobile-contact" href="/contact" onClick={() => setOpen(false)}>
             {t.nav.bookBtn} <ArrowUpRight size={15} />
           </Link>
@@ -116,7 +138,7 @@ export function SiteFooter() {
       <div className="footer-main">
         <div className="footer-brand">
           <Link className="logo-lockup logo-footer" href="/">
-            <PranavamEmblem />
+            <PranavamEmblem variant="footer" />
             <span className="logo-type">
               pranavam
               <small>{t.brandSub}</small>
@@ -128,9 +150,9 @@ export function SiteFooter() {
         <div className="footer-column">
           <h3>{t.footer.explore}</h3>
           <Link href="/celebrations">{t.nav.choroonu}</Link>
+          <Link href="/events">{t.nav.events}</Link>
           <Link href="/food">{t.nav.sadhya}</Link>
-          <Link href="/about">{t.nav.about}</Link>
-          <Link href="/stay">{t.footer.homestay}</Link>
+          <Link href="/murals">{t.nav.murals}</Link>
         </div>
 
         <div className="footer-column">
@@ -149,11 +171,13 @@ export function SiteFooter() {
         <div className="footer-column">
           <h3>{t.footer.info}</h3>
           <Link href="/contact">{t.nav.bookBtn}</Link>
+          <Link href="/about">{t.nav.about}</Link>
+          <Link href="/stay">{t.nav.stay}</Link>
+          <a href={HOMESTAY_URL} target="_blank" rel="noreferrer">
+            Book {t.footer.homestay} <ArrowUpRight size={12} />
+          </a>
           <Link href="/terms">Terms of Service</Link>
           <Link href="/privacy">Privacy Policy</Link>
-          <a href="https://www.pranavamhomestay.in" target="_blank" rel="noreferrer">
-            {t.footer.homestay} <ArrowUpRight size={12} />
-          </a>
         </div>
       </div>
 

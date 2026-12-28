@@ -1,6 +1,8 @@
-import { ArrowUpRight, Clock3, MapPin, Phone } from 'lucide-react';
+import Image from 'next/image';
+import { ArrowUpRight, Clock3, Home as HomeIcon, MapPin, Phone } from 'lucide-react';
 import PageBanner from '../components/PageBanner';
 import ContactForm from './ContactForm';
+import { HOMESTAY_URL } from '../lib/murals';
 
 export const metadata = {
   title: 'Book Your Event | Pranavam Events Guruvayur',
@@ -82,17 +84,31 @@ export default function ContactPage() {
             <ArrowUpRight size={15} />
           </a>
 
-          <p className="contact-small">
-            Located about 1.4 km from Guruvayur Railway Station. Stay with our sister property at{' '}
-            <a
-              href="https://www.pranavamhomestay.in"
-              target="_blank"
-              rel="noreferrer"
-              style={{ color: 'var(--hibiscus)', textDecoration: 'underline' }}
-            >
-              pranavamhomestay.in
+          <div className="homestay-booking-box">
+            <div className="homestay-booking-logo">
+              <Image
+                src="/pranavam-homestay-logo.png"
+                alt="Pranavam Home Stay logo"
+                width={56}
+                height={56}
+                unoptimized
+              />
+            </div>
+            <span className="eyebrow eyebrow-leaf">
+              <i /> STAY AT OUR SISTER PROPERTY
+            </span>
+            <h3>Need rooms for your family?</h3>
+            <p>
+              Book our 4-bedroom heritage apartment at Pranavam Cheruthayoor Mana in North Nada,
+              right beside Guruvayur Temple.
+            </p>
+            <a className="btn btn-kasavu" href={HOMESTAY_URL} target="_blank" rel="noreferrer">
+              <HomeIcon size={16} /> Book Pranavam Homestay <ArrowUpRight size={15} />
             </a>
-            .
+          </div>
+
+          <p className="contact-small">
+            Located about 1.4 km from Guruvayur Railway Station.
           </p>
         </div>
 

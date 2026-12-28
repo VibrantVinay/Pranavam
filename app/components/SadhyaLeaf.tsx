@@ -3,13 +3,17 @@
 import { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowUpRight, Sparkles } from 'lucide-react';
+import { ArrowUpRight, Sparkles, ZoomIn } from 'lucide-react';
 import { useLang } from '../lib/i18n';
+import { getMuralById } from '../lib/murals';
+import MuralLightbox from './MuralLightbox';
 
 export default function SadhyaLeaf() {
   const { t } = useLang();
   const [selectedId, setSelectedId] = useState(t.sadhya.items[0]?.id || 'palada');
+  const [showMural, setShowMural] = useState(false);
   const activeDish = t.sadhya.items.find((d) => d.id === selectedId) || t.sadhya.items[0];
+  const sadhyaMural = getMuralById('sadhya');
 
   return (
     <section className="sadhya-section" id="sadhya">
@@ -73,11 +77,19 @@ export default function SadhyaLeaf() {
           </div>
         </div>
 
-        <div className="mural-card-ornate">
+        <button
+          type="button"
+          className="mural-card-ornate mural-interactive-trigger"
+          onClick={() => setShowMural(true)}
+          aria-label="Inspect Sadhya & Palada Payasam mural story"
+        >
           <div className="mural-card-media">
+            <span className="mural-inspect-pill">
+              <ZoomIn size={13} /> View Story
+            </span>
             <Image
-              src="/mural-sadhya-feast.jpg"
-              alt="Bespoke Kerala mural depicting an emerald banana leaf Sadhya feast with Palada Payasam in a brass uruli"
+              src={sadhyaMural.src}
+              alt={sadhyaMural.alt}
               fill
               sizes="(max-width: 860px) 92vw, 40vw"
             />
@@ -86,8 +98,12 @@ export default function SadhyaLeaf() {
             <span>{t.sadhya.muralLabel}</span>
             <span>{t.sadhya.muralTitle}</span>
           </div>
-        </div>
+        </button>
       </div>
+
+      {showMural && (
+        <MuralLightbox mural={sadhyaMural} onClose={() => setShowMural(false)} />
+      )}
     </section>
   );
 }

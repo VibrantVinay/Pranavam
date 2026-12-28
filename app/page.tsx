@@ -1,14 +1,30 @@
 'use client';
 
+import { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowRight, ArrowUpRight, MapPin, MessageCircle, Sparkles, Star } from 'lucide-react';
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Home as HomeIcon,
+  MapPin,
+  MessageCircle,
+  Sparkles,
+  Star,
+  ZoomIn,
+} from 'lucide-react';
 import { useLang } from './lib/i18n';
+import { getMuralById, HOMESTAY_URL, type MuralEntry } from './lib/murals';
 import SadhyaLeaf from './components/SadhyaLeaf';
 import MuralGallery from './components/MuralGallery';
+import MuralLightbox from './components/MuralLightbox';
 
 export default function Home() {
   const { t } = useLang();
+  const [selectedMural, setSelectedMural] = useState<MuralEntry | null>(null);
+
+  const heroMural = getMuralById('krishna-flute');
+  const choroonuMural = getMuralById('choroonu');
 
   const choroonuWhatsApp = `https://wa.me/919961490035?text=${encodeURIComponent(
     'Namaskaram Pranavam Events! We would like to plan a Choroonu (Annaprasham) celebration in Guruvayur. Please share packages and availability.'
@@ -52,8 +68,16 @@ export default function Home() {
               <Link className="btn btn-leaf" href="/celebrations">
                 {t.hero.primaryCta} <ArrowRight size={17} />
               </Link>
-              <a className="btn btn-cream-outline" href="#events">
+              <Link className="btn btn-cream-outline" href="/events">
                 {t.hero.secondaryCta} <ArrowUpRight size={16} />
+              </Link>
+              <a
+                className="btn btn-kasavu"
+                href={HOMESTAY_URL}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <HomeIcon size={16} /> Book Homestay <ArrowUpRight size={15} />
               </a>
             </div>
 
@@ -73,11 +97,19 @@ export default function Home() {
               <small>{t.hero.stampSub}</small>
             </div>
 
-            <div className="hero-mural-frame">
+            <button
+              type="button"
+              className="hero-mural-frame mural-interactive-trigger"
+              onClick={() => setSelectedMural(heroMural)}
+              aria-label={`View story for ${heroMural.title}`}
+            >
               <div className="hero-mural-img-wrap">
+                <span className="mural-inspect-pill">
+                  <ZoomIn size={13} /> View Story
+                </span>
                 <Image
-                  src="/mural-choroonu.jpg"
-                  alt="Authentic Kerala mural depicting the joyful Choroonu first-rice ceremony in Guruvayur"
+                  src={heroMural.src}
+                  alt={heroMural.alt}
                   fill
                   priority
                   sizes="(max-width: 860px) 85vw, 380px"
@@ -85,12 +117,12 @@ export default function Home() {
               </div>
               <div className="hero-mural-caption">
                 <div>
-                  <small>#1 SIGNATURE CEREMONY</small>
-                  <b>{t.hero.badgeChoroonu}</b>
+                  <small>{heroMural.category}</small>
+                  <b>{heroMural.title}</b>
                 </div>
                 <span style={{ color: 'var(--hibiscus)', fontSize: 18 }}>✿</span>
               </div>
-            </div>
+            </button>
 
             <div className="hero-floating-chip">
               <span className="chip-dot" aria-hidden="true">🍚</span>
@@ -118,11 +150,19 @@ export default function Home() {
       {/* ═══ 3. #1 PRIORITY: CHOROONU SPOTLIGHT ═══ */}
       <section className="section-wrap choroonu-spotlight" id="choroonu">
         <div className="choroonu-mural-stage">
-          <div className="mural-card-ornate">
+          <button
+            type="button"
+            className="mural-card-ornate mural-interactive-trigger"
+            onClick={() => setSelectedMural(choroonuMural)}
+            aria-label={`View story for ${choroonuMural.title}`}
+          >
             <div className="mural-card-media">
+              <span className="mural-inspect-pill">
+                <ZoomIn size={13} /> View Story
+              </span>
               <Image
-                src="/mural-choroonu.jpg"
-                alt="Mother feeding smiling baby rice and payasam during Choroonu ceremony, painted in Guruvayur Kerala mural style"
+                src={choroonuMural.src}
+                alt={choroonuMural.alt}
                 fill
                 sizes="(max-width: 860px) 92vw, 42vw"
               />
@@ -131,7 +171,7 @@ export default function Home() {
               <span>{t.choroonuSpotlight.muralLabel}</span>
               <span>{t.choroonuSpotlight.muralTitle}</span>
             </div>
-          </div>
+          </button>
         </div>
 
         <div className="choroonu-copy">
@@ -186,11 +226,13 @@ export default function Home() {
             {t.services.items.map((service) => (
               <Link
                 key={service.num}
-                href={service.href}
+                href={service.href === '/contact' ? '/events' : service.href}
                 className={service.featured ? 'service-card featured' : 'service-card'}
               >
                 <div className="service-card-top">
-                  <span className="service-num">{service.num} / {service.tag}</span>
+                  <span className="service-num">
+                    {service.num} / {service.tag}
+                  </span>
                   {service.featured && (
                     <span className="service-priority-badge">{t.services.priorityTag}</span>
                   )}
@@ -259,12 +301,12 @@ export default function Home() {
               {t.whyUs.cta} <ArrowRight size={16} />
             </Link>
             <a
-              className="inline-link"
-              href="https://www.pranavamhomestay.in"
+              className="btn btn-kasavu"
+              href={HOMESTAY_URL}
               target="_blank"
               rel="noreferrer"
             >
-              {t.whyUs.homestayCta} <ArrowUpRight size={15} />
+              <HomeIcon size={16} /> Book Pranavam Homestay <ArrowUpRight size={15} />
             </a>
           </div>
         </div>
@@ -286,12 +328,24 @@ export default function Home() {
             <Link className="btn btn-kasavu" href="/contact">
               {t.bookingBanner.cta} <ArrowUpRight size={16} />
             </Link>
+            <a
+              className="btn btn-cream-outline"
+              href={HOMESTAY_URL}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <HomeIcon size={16} /> Book Homestay <ArrowUpRight size={15} />
+            </a>
             <a className="cta-quiet" href="tel:+919961490035">
               Call +91 99614 90035
             </a>
           </div>
         </div>
       </section>
+
+      {selectedMural && (
+        <MuralLightbox mural={selectedMural} onClose={() => setSelectedMural(null)} />
+      )}
     </>
   );
 }
