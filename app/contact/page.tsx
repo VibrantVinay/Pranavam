@@ -86,13 +86,15 @@ export default function ContactPage() {
 
           <div className="homestay-booking-box">
             <div className="homestay-booking-logo">
-              <Image
-                src="/pranavam-homestay-logo.png"
-                alt="Pranavam Home Stay logo"
-                width={56}
-                height={56}
-                unoptimized
-              />
+              <span className="logo-badge-inner">
+                <Image
+                  src="/pranavam-homestay-logo.png"
+                  alt="Pranavam Home Stay logo"
+                  fill
+                  unoptimized
+                  sizes="60px"
+                />
+              </span>
             </div>
             <span className="eyebrow eyebrow-leaf">
               <i /> STAY AT OUR SISTER PROPERTY

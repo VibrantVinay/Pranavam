@@ -30,13 +30,15 @@ export default function StayPage() {
 
       <section className="stay-intro section-wrap">
         <div className="homestay-logo-banner">
-          <Image
-            src="/pranavam-homestay-logo.png"
-            alt="Pranavam Home Stay official gold logo"
-            width={92}
-            height={92}
-            unoptimized
-          />
+          <span className="logo-badge-inner">
+            <Image
+              src="/pranavam-homestay-logo.png"
+              alt="Pranavam Home Stay official gold logo"
+              fill
+              unoptimized
+              sizes="92px"
+            />
+          </span>
         </div>
         <div className="eyebrow eyebrow-olive">
           <i /> PRANAVAM CHERUTHAYOOR MANA

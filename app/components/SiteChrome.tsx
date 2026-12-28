@@ -11,14 +11,16 @@ import { HOMESTAY_URL } from '../lib/murals';
 function PranavamEmblem({ variant = 'header' }: { variant?: 'header' | 'footer' }) {
   return (
     <span className={`logo-badge logo-badge-${variant}`} aria-hidden="true">
-      <Image
-        src="/pranavam-logo-mark.png"
-        alt=""
-        width={42}
-        height={52}
-        priority={variant === 'header'}
-        unoptimized
-      />
+      <span className="logo-badge-inner">
+        <Image
+          src="/pranavam-logo-mark.png"
+          alt=""
+          fill
+          priority={variant === 'header'}
+          unoptimized
+          sizes="58px"
+        />
+      </span>
     </span>
   );
 }
