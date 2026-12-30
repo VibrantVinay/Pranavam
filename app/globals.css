@@ -565,15 +565,15 @@ p { line-height: 1.82; }
 }
 .hero-mural-frame {
   position: relative;
-  border-radius: 36px;
+  border-radius: 32px;
   padding: 12px;
   background: linear-gradient(155deg, #fffdf7 0%, #f5e2b5 100%);
   border: 2px solid var(--kasavu);
   box-shadow: 0 32px 68px -22px rgba(46, 27, 16, 0.36), inset 0 2px 0 rgba(255, 255, 255, 0.85);
-  transform: rotate(1.6deg);
-  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: rotate(0deg);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
 }
-.hero-mural-frame:hover { transform: rotate(0deg) translateY(-6px); }
+.hero-mural-frame:hover { transform: translateY(-6px); }
 .hero-mural-img-wrap {
   position: relative;
   aspect-ratio: 3 / 4;
@@ -1080,7 +1080,7 @@ p { line-height: 1.82; }
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s;
 }
 .mural-card-btn:hover .mural-tile-figure {
-  transform: translateY(-7px) rotate(-0.8deg);
+  transform: translateY(-6px);
   box-shadow: 0 24px 44px -18px rgba(20, 54, 36, 0.32);
 }
 .mural-tile-image {
@@ -2157,6 +2157,112 @@ p { line-height: 1.82; }
     max-height: 46vh;
     width: min(100%, 340px);
     margin: 0 auto;
+  }
+}
+
+/* ─── GURUVAYUR TEMPLE ASSISTANCE & SAPTAHA VAYANA ─── */
+.temple-assist-inline {
+  margin-top: 26px;
+}
+.temple-assist-card {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 24px;
+  align-items: start;
+  padding: 34px;
+  border-radius: var(--radius-xl);
+  background: linear-gradient(155deg, #fffdf7 0%, #f1f6ed 100%);
+  border: 2px solid rgba(44, 101, 69, 0.35);
+  box-shadow: var(--shadow-cream);
+}
+.temple-assist-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 18px;
+  background: var(--leaf-deep);
+  color: var(--kasavu-bright);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  border: 1.5px solid var(--kasavu);
+}
+.temple-assist-body h3 {
+  font-size: clamp(24px, 2.8vw, 32px);
+  margin: 12px 0 8px;
+  color: var(--leaf-deep);
+}
+.temple-assist-q {
+  font-family: var(--display);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--hibiscus);
+  margin: 0 0 8px;
+}
+.temple-assist-body p {
+  font-size: 15px;
+  color: var(--jaggery-soft);
+  margin: 0 0 10px;
+  max-width: 760px;
+}
+.temple-assist-courtesy {
+  font-weight: 700;
+  color: var(--leaf-deep) !important;
+}
+
+.saptaha-band {
+  background: linear-gradient(160deg, #fffdf7 0%, #f8ebd0 100%);
+  border-top: 1px solid rgba(216, 155, 45, 0.3);
+  border-bottom: 1px solid rgba(216, 155, 45, 0.3);
+}
+.saptaha-card {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 5%;
+  align-items: center;
+  padding: 40px;
+  border-radius: var(--radius-xl);
+  background: var(--cream-0);
+  border: 2px solid var(--kasavu);
+  box-shadow: var(--shadow-lift);
+}
+.saptaha-card h2 {
+  font-size: clamp(32px, 3.8vw, 48px);
+  line-height: 1.08;
+  margin: 16px 0 8px;
+}
+.saptaha-features {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 22px 0 26px;
+}
+.saptaha-feat {
+  padding: 15px 16px;
+  border-radius: 18px;
+  background: var(--cream-1);
+  border: 1px solid rgba(216, 155, 45, 0.35);
+}
+.saptaha-feat h4 {
+  font-size: 14.5px;
+  margin: 0 0 4px;
+  color: var(--leaf-deep);
+}
+.saptaha-feat p {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--muted);
+  margin: 0;
+}
+
+@media (max-width: 860px) {
+  .temple-assist-card,
+  .saptaha-card {
+    grid-template-columns: 1fr;
+    padding: 24px;
+  }
+  .saptaha-features {
+    grid-template-columns: 1fr;
   }
 }
 

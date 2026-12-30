@@ -152,16 +152,16 @@ export const MURALS: MuralEntry[] = [
     src: '/mural-shiva-nataraja.jpg',
     alt: 'Kerala mural of Goddess Saraswati playing the veena seated on a lotus beside a white swan',
     category: 'MUSIC & LEARNING',
-    title: 'Saraswati · Veena & Wisdom',
-    subtitle: 'Patron of classical arts & Vidyarambham',
+    title: 'Saraswati · Saptaha & Music',
+    subtitle: 'Inspiration for Saptaha Vayana, concerts & Vidyarambham',
     story:
       'Dressed in luminous cream-and-gold kasavu robes, Goddess Saraswati plays a carved wooden veena atop a snowy lotus while holding palm-leaf manuscripts, accompanied by a serene white swan.',
     significance:
-      'Ideal inspiration for Vidyarambham mornings, Carnatic music recitals, Arangetram stage events, and serene temple-town cultural showcases we manage.',
-    relatedHref: '/events',
-    relatedLabel: 'Explore Cultural Shows',
+      'Represents our 7-day private Saptaha Vayana (Bhagavatham & Narayaneeyam) readings, Carnatic music concerts, Vidyarambham mornings, and calm cultural events in Guruvayur.',
+    relatedHref: '/events#saptaha',
+    relatedLabel: 'Explore Saptaha Vayana',
     whatsappText:
-      'Namaskaram Pranavam Events! We would like to enquire about Vidyarambham or a classical music event in Guruvayur.',
+      'Namaskaram Pranavam Events! We would like to enquire about a 7-day private Saptaha Vayana or classical music event in Guruvayur.',
   },
   {
     id: 'nataraja',

@@ -94,7 +94,7 @@ export default function MuralLightbox({
             <p className="mural-lightbox-subtitle">{mural.subtitle}</p>
 
             <div className="mural-info-block">
-              <small>THE MURAL STORY</small>
+              <small>ABOUT THIS ARTWORK</small>
               <p>{mural.story}</p>
             </div>
 

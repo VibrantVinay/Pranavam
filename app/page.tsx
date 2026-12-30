@@ -18,6 +18,7 @@ import { getMuralById, HOMESTAY_URL, type MuralEntry } from './lib/murals';
 import SadhyaLeaf from './components/SadhyaLeaf';
 import MuralGallery from './components/MuralGallery';
 import MuralLightbox from './components/MuralLightbox';
+import TempleAssistance from './components/TempleAssistance';
 
 export default function Home() {
   const { t } = useLang();
@@ -25,9 +26,16 @@ export default function Home() {
 
   const heroMural = getMuralById('krishna-flute');
   const choroonuMural = getMuralById('choroonu');
+  const saptahaMural = getMuralById('saraswati');
 
   const choroonuWhatsApp = `https://wa.me/919961490035?text=${encodeURIComponent(
     'Namaskaram Pranavam Events! We would like to plan a Choroonu (Annaprasham) celebration in Guruvayur. Please share packages and availability.'
+  )}`;
+  const saptahaWhatsApp = `https://wa.me/919961490035?text=${encodeURIComponent(
+    'Namaskaram Pranavam Events! We would like to plan a 7-day private Saptaha Vayana (Bhagavatham / Narayaneeyam) in Guruvayur with hall, meals, stay, and darshan support.'
+  )}`;
+  const generalWhatsApp = `https://wa.me/919961490035?text=${encodeURIComponent(
+    'Namaskaram Pranavam Events! We are planning a visit/event in Guruvayur (Choroonu / Saptaha Vayana / Concert / Wedding). Please share details.'
   )}`;
 
   const tickerItems = [...t.ticker, ...t.ticker];
@@ -105,7 +113,7 @@ export default function Home() {
             >
               <div className="hero-mural-img-wrap">
                 <span className="mural-inspect-pill">
-                  <ZoomIn size={13} /> View Story
+                  <ZoomIn size={13} /> Read More
                 </span>
                 <Image
                   src={heroMural.src}
@@ -207,6 +215,83 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ═══ 3.5. SPECIAL CATEGORY: 7-DAY PRIVATE SAPTAHA VAYANA ═══ */}
+      <section className="saptaha-band" id="saptaha">
+        <div className="section-wrap">
+          <div className="saptaha-card">
+            <div>
+              <span className="eyebrow eyebrow-olive">
+                <i /> SPECIAL 7-DAY SPIRITUAL PROGRAM
+              </span>
+              <h2>
+                Saptaha Vayana,
+                <br />
+                <em>peaceful &amp; private.</em>
+              </h2>
+              <span className="multi-sub">
+                സപ്താഹ വായന · Bhagavatham &amp; Narayaneeyam Reading
+              </span>
+              <p style={{ color: 'var(--jaggery-soft)', fontSize: 15 }}>
+                Host a serene 7 to 8 day Saptaha Vayana in Guruvayur exclusively for your invited
+                family and devotees. Instead of crowded public queues, your guests sit comfortably
+                in a private hall while we manage every daily arrangement.
+              </p>
+
+              <div className="saptaha-features">
+                <div className="saptaha-feat">
+                  <h4>Private Hall &amp; Seating</h4>
+                  <p>Calm auditorium &amp; dais setup tailored to your invited group size.</p>
+                </div>
+                <div className="saptaha-feat">
+                  <h4>Daily Meals (4 Times)</h4>
+                  <p>Fresh sattvic breakfast, lunch, tea, and dinner arranged throughout all 7 days.</p>
+                </div>
+                <div className="saptaha-feat">
+                  <h4>Stay Coordination</h4>
+                  <p>Comfortable lodging at Pranavam Homestay and nearby trusted stays.</p>
+                </div>
+                <div className="saptaha-feat">
+                  <h4>Temple Darshan Visits</h4>
+                  <p>Thoughtfully paced group darshan coordination during your week in Guruvayur.</p>
+                </div>
+              </div>
+
+              <div className="cta-cluster">
+                <a className="btn whatsapp-button" href={saptahaWhatsApp} target="_blank" rel="noreferrer">
+                  <MessageCircle size={17} /> Plan Saptaha on WhatsApp
+                </a>
+                <Link className="inline-link" href="/events#saptaha">
+                  View Saptaha Details <ArrowRight size={15} />
+                </Link>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              className="mural-card-ornate mural-interactive-trigger"
+              onClick={() => setSelectedMural(saptahaMural)}
+              aria-label={`View details for ${saptahaMural.title}`}
+            >
+              <div className="mural-card-media">
+                <span className="mural-inspect-pill">
+                  <ZoomIn size={13} /> Read More
+                </span>
+                <Image
+                  src={saptahaMural.src}
+                  alt={saptahaMural.alt}
+                  fill
+                  sizes="(max-width: 860px) 92vw, 38vw"
+                />
+              </div>
+              <div className="mural-card-caption">
+                <span>SPIRITUAL READING</span>
+                <span>Saptaha Vayana · 7 Days</span>
+              </div>
+            </button>
+          </div>
+        </div>
+      </section>
+
       <div className="kasavu-strip" aria-hidden="true" />
 
       {/* ═══ 4. ALL EVENT SERVICES · BANANA LEAF EMERALD BAND ═══ */}
@@ -226,7 +311,7 @@ export default function Home() {
             {t.services.items.map((service) => (
               <Link
                 key={service.num}
-                href={service.href === '/contact' ? '/events' : service.href}
+                href={service.href}
                 className={service.featured ? 'service-card featured' : 'service-card'}
               >
                 <div className="service-card-top">
@@ -251,6 +336,9 @@ export default function Home() {
 
       <div className="kasavu-strip" aria-hidden="true" />
 
+      {/* ═══ 4.5. FREE GURUVAYUR TEMPLE ASSISTANCE ═══ */}
+      <TempleAssistance />
+
       {/* ═══ 5. INTERACTIVE CREAMY SADHYA BANANA LEAF ═══ */}
       <SadhyaLeaf />
 
@@ -272,7 +360,7 @@ export default function Home() {
           </div>
           <div className="mural-card-caption">
             <span>NORTH NADA, GURUVAYUR</span>
-            <span>Cheruthayoor Mana Heritage</span>
+            <span>Guruvayur Temple</span>
           </div>
         </div>
 
@@ -325,16 +413,19 @@ export default function Home() {
           </h2>
           <p>{t.bookingBanner.desc}</p>
           <div className="cta-row">
-            <Link className="btn btn-kasavu" href="/contact">
-              {t.bookingBanner.cta} <ArrowUpRight size={16} />
+            <a className="btn btn-kasavu" href={generalWhatsApp} target="_blank" rel="noreferrer">
+              <MessageCircle size={16} /> {t.bookingBanner.cta} <ArrowUpRight size={15} />
+            </a>
+            <Link className="btn btn-cream-outline" href="/contact">
+              Booking Form <ArrowRight size={15} />
             </Link>
             <a
-              className="btn btn-cream-outline"
+              className="cta-quiet"
               href={HOMESTAY_URL}
               target="_blank"
               rel="noreferrer"
             >
-              <HomeIcon size={16} /> Book Homestay <ArrowUpRight size={15} />
+              <HomeIcon size={14} /> Book Homestay
             </a>
             <a className="cta-quiet" href="tel:+919961490035">
               Call +91 99614 90035

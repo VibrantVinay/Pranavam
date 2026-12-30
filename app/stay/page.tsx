@@ -3,6 +3,7 @@ import Image from 'next/image';
 import { ArrowRight, ArrowUpRight, BedDouble, CarFront, CookingPot, Home as HomeIcon, Wifi } from 'lucide-react';
 import PageBanner from '../components/PageBanner';
 import MuralScroll from '../components/MuralScroll';
+import TempleAssistance from '../components/TempleAssistance';
 import { HOMESTAY_URL } from '../lib/murals';
 
 export const metadata = {
@@ -113,6 +114,8 @@ export default function StayPage() {
           <span>✿</span>
         </MuralScroll>
       </section>
+
+      <TempleAssistance />
 
       <section className="stay-cta">
         <div className="eyebrow eyebrow-cream">

@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { ArrowRight, ArrowUpRight, Baby, CalendarDays, Check, HeartHandshake, Sparkles } from 'lucide-react';
 import PageBanner from '../components/PageBanner';
 import MuralScroll from '../components/MuralScroll';
+import TempleAssistance from '../components/TempleAssistance';
 
 export const metadata = {
   title: 'Choroonu (Annaprasham) Event Management | Pranavam Events Guruvayur',
@@ -143,6 +144,8 @@ export default function CelebrationsPage() {
           </Link>
         </div>
       </section>
+
+      <TempleAssistance />
 
       <section className="faq-section section-wrap">
         <div className="faq-heading">

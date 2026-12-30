@@ -53,7 +53,7 @@ export default function MuralGallery({ showAll = false }: { showAll?: boolean })
           >
             <figure className="mural-tile-figure">
               <div className="mural-tile-image">
-                {mural.isNew && <span className="mural-badge-new">NEW MURAL</span>}
+                {mural.isNew && <span className="mural-badge-new">FEATURED</span>}
                 <Image
                   src={mural.src}
                   alt={mural.alt}

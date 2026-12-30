@@ -2,6 +2,7 @@ import Image from 'next/image';
 import { ArrowUpRight, Clock3, Home as HomeIcon, MapPin, Phone } from 'lucide-react';
 import PageBanner from '../components/PageBanner';
 import ContactForm from './ContactForm';
+import TempleAssistance from '../components/TempleAssistance';
 import { HOMESTAY_URL } from '../lib/murals';
 
 export const metadata = {
@@ -122,6 +123,8 @@ export default function ContactPage() {
           <ContactForm />
         </div>
       </section>
+
+      <TempleAssistance />
 
       <section className="temple-contact-note">
         <div className="eyebrow eyebrow-light">

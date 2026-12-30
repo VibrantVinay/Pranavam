@@ -5,8 +5,9 @@ import { ArrowUpRight, Check, MessageCircle } from 'lucide-react';
 
 const addonOptions = [
   'Choroonu Celebration',
+  'Saptaha Vayana (7-Day Reading)',
   'Sadhya & Palada Payasam',
-  'Stage / Classical Program',
+  'Classical Concert / Stage Program',
   'Floral & Vilakku Decor',
   'Photo & Video',
   'Wedding (Kalyanam)',
@@ -73,11 +74,12 @@ export default function ContactForm() {
           Primary celebration
           <select name="eventType" defaultValue="Choroonu (Annaprasham)">
             <option>Choroonu (Annaprasham)</option>
-            <option>Stage Program / Cultural Show</option>
+            <option>Saptaha Vayana (7-Day Private Reading)</option>
+            <option>Classical Concert / Stage Program</option>
             <option>Guruvayur Wedding (Kalyanam)</option>
             <option>Sadhya Feast / Catering</option>
             <option>Namakaranam / Noolukettu</option>
-            <option>Family Pilgrimage & Stay</option>
+            <option>Family Pilgrimage &amp; Stay</option>
           </select>
         </label>
         <label>
@@ -98,12 +100,13 @@ export default function ContactForm() {
         </label>
         <label>
           Estimated guests
-          <select name="guests" defaultValue="25–50 guests">
+          <select name="guests" defaultValue="Flexible / To be discussed">
+            <option>Flexible / To be discussed</option>
             <option>Up to 25 guests</option>
             <option>25–50 guests</option>
             <option>50–100 guests</option>
             <option>100–200 guests</option>
-            <option>200–250+ guests</option>
+            <option>200+ guests</option>
           </select>
         </label>
       </div>

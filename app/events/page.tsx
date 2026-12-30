@@ -2,51 +2,72 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowRight, ArrowUpRight, Home as HomeIcon, MessageCircle, Sparkles } from 'lucide-react';
 import PageBanner from '../components/PageBanner';
+import TempleAssistance from '../components/TempleAssistance';
 import { HOMESTAY_URL } from '../lib/murals';
 
 export const metadata = {
-  title: 'Events in Guruvayur | Choroonu, Stage Shows, Weddings & Sadhya',
+  title: 'Events in Guruvayur | Choroonu, Saptaha Vayana, Concerts & Weddings',
   description:
-    'Explore all event management services offered by Pranavam Events in Guruvayur: Choroonu celebrations, classical stage shows, temple weddings, and Sadhya feasts.',
+    'Complete Guruvayur event management by our hereditary Keezhshanthi family: Choroonu, 7-day private Saptaha Vayana, classical concerts & stage programs, weddings, and Sadhya feasts.',
 };
 
 const eventDetails = [
   {
     id: 'choroonu',
-    badge: '#1 MOST LOVED · PRIORITY FOCUS',
+    badge: '#1 SPECIALTY · CHOROONU',
     title: 'Choroonu (Annaprasham)',
     multi: 'ചോറൂണ് · சோறூணு · అన్నప్రాశన',
     image: '/mural-choroonu.jpg',
-    imageAlt: 'Bespoke Kerala mural depicting the Choroonu first-rice ceremony',
+    imageAlt: 'Choroonu first-rice blessing illustration',
     summary:
-      'Our dearest specialty. Complete family event coordination around your baby’s Guruvayur first-rice ritual, crafted for 20 to 250+ loved ones.',
+      'Our dearest specialty. Complete family coordination around your baby’s Guruvayur first-rice ritual, tailored smoothly to your guest count.',
     inclusions: [
       'Air-conditioned venue & North Nada timing coordination',
       'Jasmine garlands, kasavu draping & lit brass nilavilakku decor',
       'Authentic banana-leaf Sadhya with creamy Palada Payasam',
-      'Candid heirloom photo & video across three generations',
-      'Optional family stay at Pranavam Cheruthayoor Mana',
+      'Candid photo & video across three generations',
+      'Optional family stay at Pranavam Homestay',
     ],
     ctaLabel: 'Full Choroonu Guide',
     ctaHref: '/celebrations',
     featured: true,
   },
   {
-    id: 'stage',
-    badge: 'LIVE CULTURE & ART',
-    title: 'Stage Programs & Cultural Shows',
-    multi: 'സ്റ്റേജ് പ്രോഗ്രാമുകൾ · மேடை நிகழ்ச்சி · వేదిక కార్యక్రమాలు',
-    image: '/mural-kerala-musicians.jpg',
-    imageAlt: 'Kerala mural of traditional temple performers playing chenda and ilathalam',
+    id: 'saptaha',
+    badge: 'SPECIAL 7-DAY PROGRAM',
+    title: 'Saptaha Vayana (Bhagavatham & Narayaneeyam)',
+    multi: 'സപ്താഹ വായന · 7 to 8 Days Private Spiritual Reading',
+    image: '/mural-shiva-nataraja.jpg',
+    imageAlt: 'Saraswati with veena and sacred palm-leaf manuscripts',
     summary:
-      'Bring authentic Kerala music, dance, and temple percussion to your Choroonu reception, wedding evening, or cultural gathering in Guruvayur.',
+      'Host a peaceful, private 7 to 8 day Saptaha Vayana in Guruvayur exclusively for your invited family and devotees. Unlike crowded public hall queues, everyone listens in calm comfort while we manage daily logistics.',
     inclusions: [
-      'Mohiniyattam, Bharatanatyam & Kathakali showcases',
-      'Chenda Melam, Panchavadyam & Nadaswaram ensembles',
-      'Carnatic vocal, flute & classical instrumental recitals',
-      'Floral stage backdrop, warm ambient lighting & pro sound',
+      'Private auditorium & comfortable seating scaled to your group requirement',
+      'Dedicated dais, sacred reading setup & clear sound system',
+      'Daily 4-time fresh sattvic meals (breakfast, lunch, tea & dinner)',
+      'Stay coordination at Pranavam Homestay & nearby trusted properties',
+      'Paced temple darshan assistance across your 7-day stay',
     ],
-    ctaLabel: 'Book a Stage Show',
+    ctaLabel: 'Plan Saptaha Vayana',
+    ctaHref: '/contact',
+    featured: true,
+  },
+  {
+    id: 'stage',
+    badge: 'CONCERTS, DANCE & STAGE',
+    title: 'Stage Programs & Classical Concerts',
+    multi: 'Carnatic Concerts · Devotional Bhajans · Dance · Chenda Melam',
+    image: '/mural-kerala-musicians.jpg',
+    imageAlt: 'Traditional Kerala temple performers playing chenda and ilathalam',
+    summary:
+      'Looking to organize a concert or stage performance in Guruvayur? We handle artist coordination, staging, floral backdrops, sound engineering, and warm lighting from start to finish.',
+    inclusions: [
+      'Carnatic vocal, flute, veena concerts & devotional bhajan evenings',
+      'Mohiniyattam, Bharatanatyam & Kathakali dance recitals',
+      'Chenda Melam, Panchavadyam & Nadaswaram ensembles',
+      'Stage backdrop decor, ambient lighting, mics & audio setup',
+    ],
+    ctaLabel: 'Book a Concert / Stage Show',
     ctaHref: '/contact',
   },
   {
@@ -55,9 +76,9 @@ const eventDetails = [
     title: 'Guruvayur Weddings',
     multi: 'കല്യാണം · திருமணம் · వివాహం',
     image: '/mural-wedding-kalyanam.jpg',
-    imageAlt: 'Bespoke Kerala mural of a traditional Guruvayur wedding couple in kasavu silk',
+    imageAlt: 'Traditional Guruvayur wedding couple in kasavu silk',
     summary:
-      'Warm, effortless Kerala temple wedding coordination near North Nada, uniting timeless elegance with family comfort.',
+      'Warm Kerala temple wedding coordination near North Nada, uniting timeless kasavu elegance with smooth family hospitality.',
     inclusions: [
       'Kasavu-and-jasmine floral mandapam & aisle styling',
       'Traditional Thalappoli welcome procession & lamps',
@@ -73,9 +94,9 @@ const eventDetails = [
     title: 'Sadhya & Temple-Town Gatherings',
     multi: 'സദ്യ · விருந்து · సద్య విందు',
     image: '/mural-sadhya-feast.jpg',
-    imageAlt: 'Bespoke Kerala mural of an emerald banana leaf Sadhya feast with Palada Payasam',
+    imageAlt: 'Emerald banana leaf Sadhya feast with Palada Payasam',
     summary:
-      'Namakaranam, Noolukettu, Vidyarambham, Thulabharam family lunches, and celebratory banana-leaf feasts served with love.',
+      'Namakaranam, Noolukettu, Vidyarambham, Thulabharam family lunches, and celebratory banana-leaf feasts served with warmth.',
     inclusions: [
       'Classic 18-dish or grand 26-dish pure vegetarian Sadhya',
       'Slow-simmered Palada Payasam & Ada Pradhaman',
@@ -91,7 +112,7 @@ export default function EventsPage() {
   return (
     <>
       <PageBanner
-        eyebrow="ALL SERVICES · GURUVAYUR"
+        eyebrow="ALL EVENTS · KEEZHSHANTHI FAMILY"
         title={
           <>
             Every milestone,
@@ -99,7 +120,7 @@ export default function EventsPage() {
             <em>warmly orchestrated.</em>
           </>
         }
-        intro="From Choroonu mornings (our #1 focus) to classical stage programs, Guruvayur weddings, and banana-leaf Sadhya feasts. Browse every service we manage."
+        intro="Choroonu celebrations, 7-day private Saptaha Vayana readings, classical concerts and stage shows, Guruvayur weddings, and banana-leaf Sadhya feasts."
         image="/guruvayur-temple.jpg"
         imageAlt="Guruvayur Temple courtyard"
       />
@@ -113,6 +134,7 @@ export default function EventsPage() {
             return (
               <article
                 key={item.id}
+                id={item.id}
                 className={item.featured ? 'event-detail-card featured' : 'event-detail-card'}
               >
                 <div className="event-detail-media">
@@ -136,12 +158,12 @@ export default function EventsPage() {
                     ))}
                   </ul>
                   <div className="cta-cluster">
-                    <Link className="btn btn-leaf" href={item.ctaHref}>
-                      {item.ctaLabel} <ArrowRight size={15} />
-                    </Link>
                     <a className="btn whatsapp-button" href={waUrl} target="_blank" rel="noreferrer">
                       <MessageCircle size={15} /> WhatsApp Enquiry
                     </a>
+                    <Link className="btn btn-leaf" href={item.ctaHref}>
+                      {item.ctaLabel} <ArrowRight size={15} />
+                    </Link>
                   </div>
                 </div>
               </article>
@@ -150,14 +172,16 @@ export default function EventsPage() {
         </div>
       </section>
 
+      <TempleAssistance />
+
       <section className="stay-cta">
         <div className="eyebrow eyebrow-cream">
           <i /> PAIR YOUR EVENT WITH A HERITAGE STAY
         </div>
         <h2>Need rooms near North Nada?</h2>
         <p style={{ color: 'rgba(255,247,232,0.88)', maxWidth: 560, margin: '0 auto' }}>
-          Book our sister four-bedroom heritage property, Pranavam Cheruthayoor Mana, right near
-          Guruvayur Temple for your visiting family.
+          Book our sister four-bedroom heritage property, Pranavam Homestay, right near Guruvayur
+          Temple for your visiting family or Saptaha group.
         </p>
         <div className="cta-row">
           <a className="btn btn-kasavu" href={HOMESTAY_URL} target="_blank" rel="noreferrer">
